@@ -81,7 +81,7 @@ export default function Personal() {
 
           </p>
 
-          <p className="text-zinc-600 dark:text-green-400 mt-4">
+          <p className="text-green-400 mt-4">
             I'm currently networking in San Francisco because I'm looking for a
             fast-paced environment—moving quickly and adapting on the fly is exactly where I do my best work.
           </p>
