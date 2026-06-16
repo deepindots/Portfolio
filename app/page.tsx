@@ -1,19 +1,9 @@
 'use client'
-import useProgress from '@/hooks/useProgress'
+
 import { motion } from 'motion/react'
-import { XIcon } from 'lucide-react'
 import { Spotlight } from '@/components/ui/spotlight'
 import { Magnetic } from '@/components/ui/magnetic'
-import {
-  MorphingDialog,
-  MorphingDialogTrigger,
-  MorphingDialogContent,
-  MorphingDialogClose,
-  MorphingDialogContainer,
-} from '@/components/ui/morphing-dialog'
-import { PROJECTS, WORK_EXPERIENCE, EMAIL, SOCIAL_LINKS } from './data'
-import { Progress } from '@/components/ui/progress'
-import { TextEffect } from '@/components/ui/text-effect'
+import { WORK_EXPERIENCE, EMAIL, SOCIAL_LINKS } from './data'
 
 const VARIANTS_CONTAINER = {
   hidden: { opacity: 0 },
@@ -32,56 +22,6 @@ const VARIANTS_SECTION = {
 
 const TRANSITION_SECTION = {
   duration: 2.5,
-}
-
-type ProjectVideoProps = {
-  src: string
-}
-
-function ProjectVideo({ src }: ProjectVideoProps) {
-  return (
-    <MorphingDialog
-      transition={{
-        type: 'spring',
-        bounce: 0,
-        duration: 0.3,
-      }}
-    >
-      <MorphingDialogTrigger>
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          className="aspect-video w-full cursor-zoom-in rounded-xl"
-        />
-      </MorphingDialogTrigger>
-      <MorphingDialogContainer>
-        <MorphingDialogContent className="relative aspect-video rounded-2xl bg-zinc-50 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
-          <video
-            src={src}
-            autoPlay
-            loop
-            muted
-            className="aspect-video h-[50vh] w-full rounded-xl md:h-[70vh]"
-          />
-        </MorphingDialogContent>
-        <MorphingDialogClose
-          className="fixed top-6 right-6 h-fit w-fit rounded-full bg-white p-1"
-          variants={{
-            initial: { opacity: 0 },
-            animate: {
-              opacity: 1,
-              transition: { delay: 0.3, duration: 0.1 },
-            },
-            exit: { opacity: 0, transition: { duration: 0 } },
-          }}
-        >
-          <XIcon className="h-5 w-5 text-zinc-500" />
-        </MorphingDialogClose>
-      </MorphingDialogContainer>
-    </MorphingDialog>
-  )
 }
 
 function MagneticSocialLink({
@@ -120,11 +60,6 @@ function MagneticSocialLink({
 }
 
 export default function Personal() {
-  const { graderProgress: progress, taProgress } = useProgress({
-    grader: { start: '2025-08-18', end: '2025-12-13' },
-    ta: { start: '2025-08-21', end: '2025-12-13' },
-  })
-
   return (
     <motion.main
       className="space-y-24"
@@ -138,81 +73,18 @@ export default function Personal() {
       >
         <div className="flex-1">
           <p className="text-zinc-600 dark:text-zinc-400">
-            Final Year Undergraduate Student from Arizona State University with
-            Three Years of Experience in Software Engineering, Mobile
-            Development, and Web.
+            Hi, I'm Deep. I'm a software engineer who cares more
+            about solving the problem than the tools used to do it.
+            While my recent work spans everything from mobile MVPs to machine learning pipelines,
+            I'm completely stack-agnostic. I can learn whatever language or framework is needed to
+            ship the product.
+
           </p>
-        </div>
-      </motion.section>
 
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <h3 className="mb-5 text-lg font-medium text-green-500">Now</h3>
-
-        <div className="space-y-4">
-          <Progress
-            value={progress}
-            label={
-              <TextEffect
-                as="p"
-                preset="scale"
-                per="char"
-                className="text-zinc-900 dark:text-white"
-                delay={1}
-              >
-                Grader @355
-              </TextEffect>
-            }
-            className="w-[100%]"
-          />
-        </div>
-
-        <div className="mt-4 space-y-4">
-          <Progress
-            value={taProgress}
-            label={
-              <TextEffect
-                as="p"
-                preset="scale"
-                per="char"
-                className="text-zinc-900 dark:text-white"
-                delay={1}
-              >
-                Teaching Assistant @355
-              </TextEffect>
-            }
-            className="w-[100%]"
-          />
-        </div>
-      </motion.section>
-
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <h3 className="mb-5 text-lg font-medium">Recent Projects</h3>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <div key={project.name} className="space-y-2">
-              <div className="relative rounded-2xl bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950/40 dark:ring-zinc-800/50">
-                <ProjectVideo src={project.video} />
-              </div>
-              <div className="px-1">
-                <a
-                  className="font-base group relative inline-block font-[450] text-zinc-900 dark:text-zinc-50"
-                  href={project.link}
-                >
-                  {project.name}
-                  <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 transition-all duration-200 group-hover:max-w-full dark:bg-zinc-50"></span>
-                </a>
-                <p className="text-base text-zinc-600 dark:text-zinc-400">
-                  {project.description}
-                </p>
-              </div>
-            </div>
-          ))}
+          <p className="text-zinc-600 dark:text-green-400 mt-4">
+            I'm currently networking in San Francisco because I'm looking for a
+            fast-paced environment—moving quickly and adapting on the fly is exactly where I do my best work.
+          </p>
         </div>
       </motion.section>
 

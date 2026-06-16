@@ -2,7 +2,7 @@
 import { TextEffect } from '@/components/ui/text-effect'
 import Image from 'next/image'
 import Link from 'next/link'
-import Avatar from '@/@public/profile.png'
+import Avatar from '@/public/profile.jpeg'
 
 export function Header() {
   return (
@@ -25,7 +25,7 @@ export function Header() {
           className="text-zinc-600 dark:text-zinc-500"
           delay={0.5}
         >
-          Software Engineer
+          software engineer; class of '26 @arizona state university
         </TextEffect>
       </div>
     </header>
