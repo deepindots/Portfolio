@@ -73,17 +73,11 @@ export default function Personal() {
       >
         <div className="flex-1">
           <p className="text-zinc-600 dark:text-zinc-400">
-            Hi, I'm Deep. I'm a software engineer who cares more
-            about solving the problem than the tools used to do it.
-            While my recent work spans everything from mobile MVPs to machine learning pipelines,
-            I'm completely stack-agnostic. I can learn whatever language or framework is needed to
-            ship the product.
-
-          </p>
-
-          <p className="text-green-400 mt-4">
-            I'm currently networking in San Francisco because I'm looking for a
-            fast-paced environment—moving quickly and adapting on the fly is exactly where I do my best work.
+            Hi, I'm Deep. I'm a software engineer who cares more about solving
+            the problem than the tools used to do it. While my recent work spans
+            everything from mobile MVPs to machine learning pipelines, I'm
+            completely stack-agnostic. I can learn whatever language or
+            framework is needed to ship the product.
           </p>
         </div>
       </motion.section>
