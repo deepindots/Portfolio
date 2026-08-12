@@ -25,7 +25,7 @@ export function Header() {
           className="text-zinc-600 dark:text-zinc-500"
           delay={0.5}
         >
-          software engineer; class of '26 @arizona state university
+          austin tx; swe; class of '26 @asu
         </TextEffect>
       </div>
     </header>
